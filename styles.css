@@ -74,13 +74,10 @@ mark {
 }
 
 /*
-If we want to edit buttons, there are two options:
-1) We have to override these class colors, or build our own version
-   of Spectre.css framework by modifying
+可在下方覆盖按钮类的颜色，也可修改变量后重新构建 Spectre.css。
    https://github.com/picturepan2/spectre/blob/master/src/_variables.scss
-2) We can override class colors below, they are copy/paste from Spectre.css framework
 
-Useful tools:
+配色参考工具
   https://sassme.jim-nielsen.com/
   https://www.rapidtables.com/convert/color/hex-to-rgb.html
 */

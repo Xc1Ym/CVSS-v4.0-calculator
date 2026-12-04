@@ -1,7 +1,7 @@
 // Copyright FIRST, Red Hat, and contributors
 // SPDX-License-Identifier: BSD-2-Clause
 
-// max severity distances in EQs MacroVectors (+1)
+// 各等价类宏向量内的最大严重程度距离（加 1）
 maxSeverity = {
 	"eq1": {
 		0: 1,

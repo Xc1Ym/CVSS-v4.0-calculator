@@ -1,9 +1,9 @@
 // Copyright FIRST, Red Hat, and contributors
 // SPDX-License-Identifier: BSD-2-Clause
 
-// CVSS v4.0 metrics ordering and valid values
+// CVSS v4.0 向量中的指标顺序与有效取值
 expectedMetricOrder = {
-    // Base (11 metrics)
+    // 基本指标（11 项）
     "AV": ["N", "A", "L", "P"],
     "AC": ["L", "H"],
     "AT": ["N", "P"],
@@ -15,9 +15,9 @@ expectedMetricOrder = {
     "SC": ["H", "L", "N"],
     "SI": ["H", "L", "N"],
     "SA": ["H", "L", "N"],
-    // Threat (1 metric)
+    // 威胁指标（1 项）
     "E": ["X", "A", "P", "U"],
-    // Environmental (14 metrics)
+    // 环境指标（14 项）
     "CR":  ["X", "H", "M", "L"],
     "IR":  ["X", "H", "M", "L"],
     "AR":  ["X", "H", "M", "L"],
@@ -32,7 +32,7 @@ expectedMetricOrder = {
     "MSC": ["X", "H", "L", "N"],
     "MSI": ["X", "S", "H", "L", "N"],
     "MSA": ["X", "S", "H", "L", "N"],
-    // Supplemental (6 metrics)
+    // 补充指标（6 项）
     "S":  ["X", "N", "P"],
     "AU": ["X", "N", "Y"],
     "R":  ["X", "A", "U", "I"],

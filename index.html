@@ -23,14 +23,14 @@ CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY,
 OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 -->
-<html>
+<html lang="zh-CN">
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
         <title>CVSS v4.0 计算器</title>
         <script src="https://unpkg.com/vue@3.2.45/dist/vue.global.prod.js"></script>
-        <script src="cvss_config.js?v=2"></script>
-        <script src="cvss_details.js?v=1"></script>
+        <script src="cvss_config.js?v=3"></script>
+        <script src="cvss_details.js?v=2"></script>
         <script src="cvss_lookup.js?v=5"></script>
         <script src="max_composed.js?v=1"></script>
         <script src="max_severity.js?v=1"></script>
@@ -46,27 +46,27 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
             <div id="header">
                 <div>
                     <h4 class="page-title">CVSS v4.0 计算器
-                        <a href="https://xc1ym.com">Back to Home</a>
+                        <a href="https://xc1ym.com">返回主页</a>
                     </h4>
                 </div>
-                <mark class="tooltip c-hand" data-tooltip="Click vector to copy to clipboard" @click="copyVector">
+                <mark class="tooltip c-hand" data-tooltip="点击复制向量到剪贴板" @click="copyVector">
                     {{ vector }}
                 </mark>
                 <button class="btn btn-sm ml-2" @click="onReset()">重置</button>
                 <h5 class="score-line">
                     <span class="tooltip tooltip-bottom c-hand"
-                          :data-tooltip="showDetails ? 'Hide details' : 'Show details'"
+                          :data-tooltip="showDetails ? '收起评分详情' : '展开评分详情'"
                           @click="showDetails = !showDetails">
-                        CVSS v4.0 得分:
-                        <span :class="scoreClass(qualScore)">{{ score }} / {{ qualScore }}</span>
+                        CVSS v4.0 评分：
+                        <span :class="scoreClass(qualScore)">{{ score }} / {{ severityLabels[qualScore] }}</span>
                         <span v-if="!showDetails"> ⊕</span>
                         <span v-else> ⊖</span>
                     </span>
                 </h5>
                 <blockquote v-if="showDetails">
-                    <sup class="mb-2"><i>Macro vector: {{ macroVector }}</i></sup>
-                    <div v-for="(index, description) in cvssMacroVectorDetailsData">
-                        {{ description }}: {{ cvssMacroVectorValuesData[macroVector[index]] }}
+                    <sup class="mb-2"><i>宏向量：{{ macroVector }}</i></sup>
+                    <div v-for="(detail, index) in cvssMacroVectorDetailsData" :key="detail.label">
+                        {{ detail.label }}：{{ detail.levels[macroVector[index]] }}
                     </div>
                 </blockquote>
             </div>
@@ -76,7 +76,7 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
                     <div class="metric-type" v-for="(metricTypeData, metricType) in cvssConfigData">
                         <h4 class="text-center">
                             {{ metricType }}
-                            <span class="tooltip tooltip-left c-hand text-small" :data-tooltip="'This category is usually filled \n by the ' + metricTypeData.fill">
+                            <span class="tooltip tooltip-left c-hand text-small" :data-tooltip="'此类指标通常由' + metricTypeData.fill + '填写'">
                                 <sup>?</sup>
                             </span>
                         </h4>
@@ -86,10 +86,10 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
                                 <div class="" v-for="(metricData, metric) in metricGroupData">
 
-                                    <!-- Multiple ways of rendering metrics based on screen size -->
+                                    <!-- 根据屏幕宽度呈现对应的指标布局 -->
                                     <div class="columns hide-xl mb-2">
-                                        <div class="col-3 text-right pr-2" v-if="metricData.tooltip"><abbr :title="metricData.tooltip">{{ metric }}</abbr>:</div>
-                                        <div class="col-3 text-right pr-2" v-else>{{metric}}:</div>
+                                        <div class="col-3 text-right pr-2" v-if="metricData.tooltip"><abbr :title="metricData.tooltip">{{ metric }}</abbr>：</div>
+                                        <div class="col-3 text-right pr-2" v-else>{{metric}}：</div>
 
                                         <div class="col-9 columns">
                                             <div class="col-2 pl-2" v-for="(optionData, option) in metricData.options">
@@ -103,8 +103,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
                                     </div>
 
                                     <div class="show-xl hide-lg">
-                                        <div class="mb-1" v-if="metricData.tooltip"><abbr :title="metricData.tooltip">{{ metric }}</abbr>:</div>
-                                        <div class="mb-1" v-else>{{metric}}:</div>
+                                        <div class="mb-1" v-if="metricData.tooltip"><abbr :title="metricData.tooltip">{{ metric }}</abbr>：</div>
+                                        <div class="mb-1" v-else>{{metric}}：</div>
 
                                         <div class="columns">
                                             <div class="col-2 pl-2" v-for="(optionData, option) in metricData.options">
@@ -118,8 +118,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
                                     </div>
 
                                     <div class="show-lg hide-md">
-                                        <div class="mb-1" v-if="metricData.tooltip"><abbr :title="metricData.tooltip">{{ metric }}</abbr>:</div>
-                                        <div class="mb-1" v-else>{{metric}}:</div>
+                                        <div class="mb-1" v-if="metricData.tooltip"><abbr :title="metricData.tooltip">{{ metric }}</abbr>：</div>
+                                        <div class="mb-1" v-else>{{metric}}：</div>
 
                                         <div class="columns pl-2">
                                             <div class="col-4 pb-2 pr-2" v-for="(optionData, option) in metricData.options">
@@ -133,8 +133,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
                                     </div>
 
                                     <div class="show-md hide-sm">
-                                        <div class="mb-1" v-if="metricData.tooltip"><abbr :title="metricData.tooltip">{{ metric }}</abbr>:</div>
-                                        <div class="mb-1" v-else>{{metric}}:</div>
+                                        <div class="mb-1" v-if="metricData.tooltip"><abbr :title="metricData.tooltip">{{ metric }}</abbr>：</div>
+                                        <div class="mb-1" v-else>{{metric}}：</div>
 
                                         <div class="columns pl-2">
                                             <div class="col-6 pb-2 pr-2" v-for="(optionData, option) in metricData.options">
@@ -148,8 +148,8 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
                                     </div>
 
                                     <div class="show-sm">
-                                        <div class="mb-1" v-if="metricData.tooltip"><abbr :title="metricData.tooltip">{{ metric }}</abbr>:</div>
-                                        <div class="mb-1" v-else>{{metric}}:</div>
+                                        <div class="mb-1" v-if="metricData.tooltip"><abbr :title="metricData.tooltip">{{ metric }}</abbr>：</div>
+                                        <div class="mb-1" v-else>{{metric}}：</div>
 
                                         <div class="columns pl-2">
                                             <div class="col-12 pb-2 pr-2" v-for="(optionData, option) in metricData.options">
@@ -173,4 +173,4 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
     </body>
 </html>
 
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
